@@ -73,13 +73,11 @@ void Console::handle(bool clear) {
     }
     catch (std::logic_error const &except) {
 	_err << "LOGIC ERROR:\n" << except.what() << '\n';
-	_err << "Please send a bug report to "
-	     << PACKAGE_BUGREPORT << endl;
+	_err << "Please report a bug at https://sourceforge.net/p/mcmc-jags/bugs/" << endl;
     }
     catch(...) {
 	_err << "Uncaught exception\n";
-	_err << "Please send a bug report to "
-	     << PACKAGE_BUGREPORT << endl;
+	_err << "Please report a bug at https://sourceforge.net/p/mcmc-jags/bugs/" << endl;
     }
 
     if (clear) clearModel();

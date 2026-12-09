@@ -2,7 +2,7 @@ dnl Process this file with autoconf to produce a configure script.
 
 AC_PREREQ([2.71])
 
-AC_INIT([JAGS],[5.0.3],[martyn_plummer@users.sourceforge.net],[JAGS])
+AC_INIT([JAGS],[5.0.3],[martyn.plummer@gmail.com],[JAGS])
 
 JAGS_MAJOR=5
 JAGS_MINOR=0

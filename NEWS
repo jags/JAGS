@@ -5,6 +5,12 @@ Bug fixes
 * JAGS now correctly links to libomp when compiling with clang. This
   previously created an error when trying to link the rjags package.
 
+User-visible changes
+====================
+* The email alias martyn_plummer@users.sourceforge.net is disabled as
+  it could not reliably forward emails. Error messages now prompt the
+  user to open a ticket on SourceForge.
+  
 Changes in JAGS 5.0.2
 
 Bug fixes
