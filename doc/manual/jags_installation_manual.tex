@@ -2,9 +2,9 @@
 \usepackage{amsmath}
 \usepackage{a4wide}
 \usepackage{url}
+\usepackage{fancyvrb}
 \usepackage{multirow}
 \usepackage{amsfonts}
-\newcommand{\release}{5.0.0}
 \newcommand{\JAGS}{\textsf{JAGS}}
 \newcommand{\Rtools}{\textsf{Rtools45}}
 \newcommand{\BUGS}{\textsf{BUGS}}
@@ -20,11 +20,13 @@
 \let\command=\code
 \let\option=\samp
 
+\input{version}
+
 \begin{document}
 
-\title{JAGS Version \release\ installation manual}
+\title{JAGS Version \jagsversion\ installation manual}
 \author{Martyn Plummer \and Matt Denwood}
-\date{18 December 2025}
+\date{18 December 2026}
 \maketitle
 
 \JAGS\ is distributed in binary format for Microsoft Windows, macOS, 
@@ -121,6 +123,36 @@ and read the section ``Fine-tuning of the installation directories.''
 With a private installation, you need to modify your PATH environment
 variable to include \file{\$JAGS\_HOME/bin}. You may also need to set
 \code{LD\_LIBRARY\_PATH} to include \file{\$JAGS\_HOME/lib}.
+
+\subsection{Multi-threading}
+
+It has long been possible to run parallel chains on separate cores in
+R using the \texttt{runjags} and \texttt{jagsUI} packages. JAGS
+version 5.0.0 and above includes shared-memory parallelism, so that
+parallel chains run in separate threads in the same process.
+
+Parallel processing with OpenMP is enabled by default. It can
+be disabled with the configure option \texttt{--disable-openmp}.
+
+As an alternative to OpenMP, it is also possible on some Linux
+distributions to use \texttt{libdispatch} for thread
+management. Libdispatch is a partial open source port of Apple's Grand
+Central Dispatch (GCD) and can be enabled with the configure option
+\texttt{--enable-gcd}. We do not expect that this will be widely used
+on Linux. It's main purpose is to prototype GCD code for use on macOS.
+
+By default, JAGS will create a thread pool equal to the number of
+chains in the model. There is no advantage in creating a larger thread
+pool as there is currently no other use of parallel processing in
+JAGS, although this may change in the future.
+
+{\b Warning:} Linking a multi-threaded JAGS library to a
+multi-threaded BLAS can potentially lead to a substantial loss of
+performance.  We recommend using a serial BLAS or setting BLAS to use
+a asingle thread by setting appropriate environment variables ({\em
+  e.g.} \texttt{OPENBLAS_NUM_THREADS=1} for OpenBLAS). You should
+never mix JAGS with a BLAS library that uses a different OpenMP
+runtime.
 
 \subsection{BLAS and LAPACK}
 \label{section:blas:lapack}
@@ -363,7 +395,7 @@ instructions given in older versions of the \JAGS~manual.
 \subsection{Required tools}
 
 If you wish to build from a released source package i.e.
-\file{JAGS-\release.tar.gz}, you will need to install command line compilers. 
+\file{JAGS-\jagsversion.tar.gz}, you will need to install command line compilers. 
 The easiest way to do this is using the Terminal application from 
 \file{/Applications/Utilities} - opening the application gives you a terminal 
 with a UNIX shell.  Run the following command on the terminal and follow the
@@ -390,13 +422,13 @@ test suite (see section \ref{section:osxtest}).
 
 \subsubsection{Prepare the source code}
 
-Move the downloaded \file{JAGS-\release.tar.gz} package to some suitable
+Move the downloaded \file{JAGS-\jagsversion.tar.gz} package to some suitable
 working space on your disk and double click the file.  This will
-decompress the package to give a folder called \file{JAGS-\release}.  
+decompress the package to give a folder called \file{JAGS-\jagsversion}.  
 You now need to re-open the Terminal and
 change the working directory to the \JAGS\ source code. In the Terminal
 window after the \$ prompt type \code{cd} followed by a space.  In the Finder
-drag the \file{JAGS-\release} folder into the Terminal window and hit return.  If this
+drag the \file{JAGS-\jagsversion} folder into the Terminal window and hit return.  If this
 worked for you, typing \code{ls} followed by a return will list the contents
 of the \JAGS\ folder.
 
@@ -644,10 +676,10 @@ installation directory, you will need to copy
 \subsection{Compiling \JAGS}
 
 Unpack the \JAGS\ source
-\begin{verbatim}
-tar xfvz JAGS-5.0.0.tar.gz
-cd JAGS-5.0.0
-\end{verbatim}
+\begin{Verbatim}[commandchars=@()]
+tar xfvz JAGS-@jagsversion.tar.gz
+cd JAGS-@jagsversion
+\end{Verbatim}
 and configure \JAGS 
 \begin{verbatim}
 lt_cv_deplibs_check_method=pass_all \
@@ -741,9 +773,9 @@ Sys.getenv("HOME")
 \end{verbatim}
 within an R session. Then edit the file \texttt{.R/Makevars.win} to
 give an appropriate value for \texttt{JAGS\_ROOT}, {\em e.g.} 
-\begin{verbatim}
-JAGS_ROOT=c:\Progra~1\JAGS\JAGS-5.0.0
-\end{verbatim}
+\begin{Verbatim}[commandchars=@()]
+JAGS_ROOT=c:\Progra~1\JAGS\JAGS-@jagsversion
+\end{Verbatim}
 Note that this is a Make variable, not an environment
 variable. Setting \texttt{JAGS\_ROOT} as an environment variable will
 have no effect.
